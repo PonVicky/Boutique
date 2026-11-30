@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "Great Vibes", cursive;
+  --color-rose-brand: #d85a83;
+  --color-rose-brand-dark: #c0436c;
+  --color-blush-50: #fdf5f7;
+  --color-blush-100: #fceef2;
+  --color-blush-200: #f9dde6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #2d2628;
+  background-color: #ffffff;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-script-display {
+  font-family: var(--font-script);
+}
