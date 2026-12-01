@@ -1,16 +1,149 @@
-export const STORE_INFO = {
+export const DEFAULT_BRAND_CONFIG = {
+  // Brand & Logo
+  logoText: "Myla",
+  logoSubtitle: "BOUTIQUE • MADURAI",
+  logoImage: "",
+  showButterfly: true,
+  announcementText:
+    "FREE SHIPPING ON ORDERS OVER ₹999  |  EASY RETURNS & EXCHANGES  |  MADURAI'S FINEST ETHNIC BOUTIQUE",
+
+  // Theme
+  themePresetId: "blush-rose",
+  primaryColor: "#d85a83",
+  primaryDarkColor: "#c0436c",
+  softBgColor: "#fdf5f7",
+  tintBgColor: "#fceef2",
+  tintStrongColor: "#f3d2df",
+  borderColor: "#f6dce5",
+
+  // Contact & Store Info
   name: "Myla Boutique",
   tagline: "Women's Ethnic & Contemporary Fashion",
   city: "Madurai, Tamil Nadu",
-  address: "70 Feet Road, S.B.O. Second Colony, Ellis Nagar, Madurai, Tamil Nadu 625016",
+  address:
+    "70 Feet Road, S.B.O. Second Colony, Ellis Nagar, Madurai, Tamil Nadu 625016",
   phone: "+91 70921 33099",
   email: "orders@mylaboutique.in",
+  whatsappNumber: "917092133099",
   instagram: "https://www.instagram.com/myla_boutique__/",
   youtube: "https://www.youtube.com/@mylaboutique692",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Myla+boutique+70+Feet+Road+Ellis+Nagar+Madurai",
-  whatsappUrl: "https://wa.me/917092133099",
+  showroomEyebrow: "VISIT OUR MADURAI BOUTIQUE",
+  showroomHeading: "Myla Boutique — Ellis Nagar, Madurai",
+  showroomDescription:
+    "Located on 70 Feet Road opposite PSA Fish Market in S.B.O. Second Colony, Ellis Nagar, Myla Boutique brings Madurai women curated Tussar silk sarees, crush sarees, designer kurtis, and festive collections — both in-store and online.",
+  footerBio:
+    "Myla Boutique is Madurai's destination for curated Tussar silk sarees, designer kurtis, and graceful ethnic wear. Shop your style, your way.",
 };
+
+export const THEME_PRESETS = [
+  {
+    id: "blush-rose",
+    name: "Blush Rose",
+    primaryColor: "#d85a83",
+    primaryDarkColor: "#c0436c",
+    softBgColor: "#fdf5f7",
+    tintBgColor: "#fceef2",
+    tintStrongColor: "#f3d2df",
+    borderColor: "#f6dce5",
+  },
+  {
+    id: "royal-plum",
+    name: "Royal Plum",
+    primaryColor: "#8b3a8b",
+    primaryDarkColor: "#6f296f",
+    softBgColor: "#faf5fb",
+    tintBgColor: "#f4eaf6",
+    tintStrongColor: "#e6cde9",
+    borderColor: "#ebd7ee",
+  },
+  {
+    id: "emerald-silk",
+    name: "Emerald Silk",
+    primaryColor: "#0f766e",
+    primaryDarkColor: "#115e59",
+    softBgColor: "#f2fbf9",
+    tintBgColor: "#e4f6f2",
+    tintStrongColor: "#c4eae2",
+    borderColor: "#cdeee6",
+  },
+  {
+    id: "saffron-gold",
+    name: "Saffron Gold",
+    primaryColor: "#b85d19",
+    primaryDarkColor: "#96480f",
+    softBgColor: "#fdf8f3",
+    tintBgColor: "#faefe4",
+    tintStrongColor: "#f3d8bf",
+    borderColor: "#f5dec9",
+  },
+  {
+    id: "crimson-bridal",
+    name: "Crimson Bridal",
+    primaryColor: "#be123c",
+    primaryDarkColor: "#9f1239",
+    softBgColor: "#fff5f7",
+    tintBgColor: "#ffe8ee",
+    tintStrongColor: "#fbcad7",
+    borderColor: "#fcd5df",
+  },
+  {
+    id: "midnight-indigo",
+    name: "Midnight Indigo",
+    primaryColor: "#3730a3",
+    primaryDarkColor: "#312e81",
+    softBgColor: "#f5f6fe",
+    tintBgColor: "#eaecfc",
+    tintStrongColor: "#cfd4f8",
+    borderColor: "#d8dcf9",
+  },
+];
+
+function clampByte(n) {
+  return Math.max(0, Math.min(255, Math.round(n)));
+}
+
+function hexToRgb(hex) {
+  const clean = hex.replace("#", "").trim();
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+  return {
+    r: parseInt(clean.slice(0, 2), 16),
+    g: parseInt(clean.slice(2, 4), 16),
+    b: parseInt(clean.slice(4, 6), 16),
+  };
+}
+
+function rgbToHex(r, g, b) {
+  return (
+    "#" +
+    [r, g, b]
+      .map((v) => clampByte(v).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+function mixWithWhite(rgb, whiteRatio) {
+  return rgbToHex(
+    rgb.r + (255 - rgb.r) * whiteRatio,
+    rgb.g + (255 - rgb.g) * whiteRatio,
+    rgb.b + (255 - rgb.b) * whiteRatio
+  );
+}
+
+export function deriveThemeFromPrimary(hex) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return null;
+  return {
+    themePresetId: "custom",
+    primaryColor: hex,
+    primaryDarkColor: rgbToHex(rgb.r * 0.82, rgb.g * 0.82, rgb.b * 0.82),
+    softBgColor: mixWithWhite(rgb, 0.94),
+    tintBgColor: mixWithWhite(rgb, 0.89),
+    tintStrongColor: mixWithWhite(rgb, 0.72),
+    borderColor: mixWithWhite(rgb, 0.82),
+  };
+}
 
 export const HERO_SLIDES = [
   {
@@ -19,14 +152,14 @@ export const HERO_SLIDES = [
     titlePrefix: "Elevate Your",
     titleScript: "Style",
     subtitle:
-      "Discover curated Tussar silk sarees, designer kurtis, and festive ethnic wear from Myla Boutique, Madurai.",
+      "Discover curated Tussar silk sarees, designer kurtis, and festive ethnic wear crafted for timeless grace.",
     image: "/images/saree-1.jpg",
     badge: "Tussar & Raw Silk Edit",
     filterCategory: "Sarees",
   },
   {
     id: 2,
-    eyebrow: "MADURAI FESTIVE EDIT",
+    eyebrow: "FESTIVE EDIT",
     titlePrefix: "Grace in Every",
     titleScript: "Drape",
     subtitle:
@@ -41,7 +174,7 @@ export const HERO_SLIDES = [
     titlePrefix: "Timeless",
     titleScript: "Elegance",
     subtitle:
-      "Fresh boutique drops straight from our Ellis Nagar showroom — crafted for comfort and celebration.",
+      "Fresh boutique drops curated for comfort, elegance, and every festive celebration.",
     image: "/images/saree-3.jpg",
     badge: "Festive Specials",
     filterCategory: "Festive",
@@ -108,7 +241,6 @@ export const PROMO_BANNERS = [
     subtitle: "On Your First Boutique Order",
     cta: "SHOP NOW",
     image: "/images/saree-5.jpg",
-    bgClass: "from-[#FDF0F4] to-[#F9DDE7]",
     filter: "All",
   },
   {
@@ -118,7 +250,6 @@ export const PROMO_BANNERS = [
     subtitle: "Be Bright. Be Graceful.",
     cta: "SHOP NOW",
     image: "/images/kurthi-3.jpg",
-    bgClass: "from-[#FFF8F2] to-[#FCEBDF]",
     filter: "Kurtis & Sets",
   },
   {
@@ -128,7 +259,6 @@ export const PROMO_BANNERS = [
     subtitle: "On Selected Silk & Crush Sarees",
     cta: "SHOP NOW",
     image: "/images/saree-8.jpg",
-    bgClass: "from-[#FBF2F7] to-[#F3DFEC]",
     filter: "Sarees",
   },
 ];
@@ -146,7 +276,7 @@ export const PRODUCTS = [
     badge: "Best Seller",
     sizes: ["Free Size"],
     description:
-      "Lustrous Tussar silk saree featuring delicate woven borders and a rich pallu, ideal for Madurai weddings and festive evenings.",
+      "Lustrous Tussar silk saree featuring delicate woven borders and a rich pallu, ideal for weddings and festive evenings.",
   },
   {
     id: 2,
@@ -201,7 +331,7 @@ export const PRODUCTS = [
     badge: "Top Rated",
     sizes: ["Free Size"],
     description:
-      "Signature Myla Boutique raw silk drape with temple-inspired motifs and matching unstitched blouse piece.",
+      "Signature raw silk drape with temple-inspired motifs and matching unstitched blouse piece.",
   },
   {
     id: 6,
@@ -214,7 +344,7 @@ export const PRODUCTS = [
     image: "/images/kurthi-4.jpg",
     sizes: ["S", "M", "L", "XL"],
     description:
-      "Coordinated pastel kurti and palazzo set crafted from airy cotton-viscose for warm South Indian afternoons.",
+      "Coordinated pastel kurti and palazzo set crafted from airy cotton-viscose for warm afternoons.",
   },
   {
     id: 7,
@@ -238,7 +368,7 @@ export const PRODUCTS = [
     rating: 4.9,
     reviews: 91,
     image: "/images/kurthi-5.jpg",
-    badge: "Diwali Pick",
+    badge: "Festive Pick",
     sizes: ["M", "L", "XL"],
     description:
       "Festive kurta adorned with delicate mirror accents and rich jewel-tone piping.",
@@ -267,7 +397,7 @@ export const PRODUCTS = [
     image: "/images/kurthi-6.jpg",
     sizes: ["S", "M", "L", "XL", "XXL"],
     description:
-      "Pure breathable cotton kurti tailored for college, work, and casual outings in Madurai.",
+      "Pure breathable cotton kurti tailored for college, work, and casual outings.",
   },
   {
     id: 11,
