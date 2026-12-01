@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --brand-primary: #d85a83;
+  --brand-primary-dark: #c0436c;
+  --brand-soft: #fdf5f7;
+  --brand-tint: #fceef2;
+  --brand-tint-strong: #f3d2df;
+  --brand-border: #f6dce5;
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
@@ -27,4 +36,12 @@ body {
 
 .font-script-display {
   font-family: var(--font-script);
+}
+
+.no-tap-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
